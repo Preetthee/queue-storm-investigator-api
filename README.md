@@ -130,6 +130,36 @@ customer outside official channels).
 
 ---
 
+## 🚀 Deployment
+
+- **Platform:** [Render](https://render.com)
+- **Live API URL:** https://queue-storm-investigator-api.onrender.com/
+- **Runtime:** Dockerized FastAPI application
+
+### Endpoints
+
+| Method | Path                | Description                          |
+| ------ | ------------------- | ------------------------------------ |
+| GET    | `/health`           | Liveness probe — returns `{status}`  |
+| POST   | `/analyze-ticket`   | Analyze a complaint and route it     |
+
+### Build & Start
+
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `uvicorn app:app --host 0.0.0.0 --port 10000`
+
+```bash
+# Probe the live deployment
+curl https://queue-storm-investigator-api.onrender.com/health
+
+# Submit a complaint
+curl -X POST https://queue-storm-investigator-api.onrender.com/analyze-ticket \
+  -H "Content-Type: application/json" \
+  -d @sample_request.json
+```
+
+---
+
 ## Sample request / response
 
 **Request** (`POST /analyze-ticket`):
